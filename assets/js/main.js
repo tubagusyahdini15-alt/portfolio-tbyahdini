@@ -76,13 +76,22 @@
 
     var button = el("button", "accordion-button");
     button.type = "button";
+    button.id = "expertise-button-" + i;
     button.setAttribute("aria-expanded", i === 0 ? "true" : "false");
+    button.setAttribute("aria-controls", "expertise-panel-" + i);
     button.appendChild(el("span", "accordion-index", "0" + (i + 1)));
     button.appendChild(el("span", "accordion-title", area.title));
     button.appendChild(el("span", "accordion-icon"));
     if (i === 0) item.classList.add("open");
 
     var panel = el("div", "accordion-panel");
+    panel.id = "expertise-panel-" + i;
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-labelledby", "expertise-button-" + i);
+    if (i !== 0) {
+      panel.hidden = true;
+      panel.inert = true;
+    }
     var inner = el("div", "accordion-panel-inner");
     var list = el("ul");
     area.items.forEach(function (text) {
@@ -91,13 +100,27 @@
     inner.appendChild(list);
     panel.appendChild(inner);
 
+    function closeItem(openItem) {
+      openItem.classList.remove("open");
+      openItem.querySelector(".accordion-button").setAttribute("aria-expanded", "false");
+      var openPanel = openItem.querySelector(".accordion-panel");
+      // Sembunyikan dari teknologi bantu setelah animasi tutup selesai.
+      window.setTimeout(function () {
+        if (!openItem.classList.contains("open")) {
+          openPanel.hidden = true;
+          openPanel.inert = true;
+        }
+      }, reducedMotion ? 0 : 580);
+    }
+
     button.addEventListener("click", function () {
       var willOpen = !item.classList.contains("open");
-      accordion.querySelectorAll(".accordion-item.open").forEach(function (openItem) {
-        openItem.classList.remove("open");
-        openItem.querySelector(".accordion-button").setAttribute("aria-expanded", "false");
-      });
+      accordion.querySelectorAll(".accordion-item.open").forEach(closeItem);
       if (willOpen) {
+        panel.hidden = false;
+        panel.inert = false;
+        // Paksa reflow agar transisi grid-rows berjalan dari keadaan tertutup.
+        void panel.offsetHeight;
         item.classList.add("open");
         button.setAttribute("aria-expanded", "true");
       }
@@ -288,6 +311,16 @@
   var modalScroll = document.getElementById("modalScroll");
   var modalClose = document.getElementById("modalClose");
   var lastFocused = null;
+  var backgroundEls = Array.prototype.slice.call(
+    document.querySelectorAll(
+      ".skip-link, .progress-bar, .site-header, .scene-indicator, main, .site-footer"
+    )
+  );
+  function setBackgroundInert(inert) {
+    backgroundEls.forEach(function (node) {
+      node.inert = inert;
+    });
+  }
 
   function credit(label, value) {
     var wrap = el("div", "credit");
@@ -346,6 +379,8 @@
     backdrop.hidden = false;
     modalScroll.scrollTop = 0;
     document.body.classList.add("modal-open");
+    setBackgroundInert(true);
+    stopScrollLoop();
     requestAnimationFrame(function () {
       backdrop.classList.add("open");
       modalClose.focus();
@@ -355,6 +390,8 @@
   function closeModal() {
     backdrop.classList.remove("open");
     document.body.classList.remove("modal-open");
+    setBackgroundInert(false);
+    requestScrollFrame();
     window.setTimeout(function () {
       backdrop.hidden = true;
     }, reducedMotion ? 0 : 360);
@@ -421,8 +458,12 @@
     timecodeEl.textContent =
       pad(hours) + ":" + pad(minutes) + ":" + pad(seconds) + ":" + pad(frames);
   }
+  var heroVisible = true;
   tickTimecode();
-  window.setInterval(tickTimecode, reducedMotion ? 1000 : 42);
+  window.setInterval(function () {
+    if (document.hidden || !heroVisible || !backdrop.hidden) return;
+    tickTimecode();
+  }, reducedMotion ? 1000 : 42);
 
   /* ================= reveal on scroll ================= */
 
@@ -430,8 +471,13 @@
     function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
+          var node = entry.target;
+          node.classList.add("is-visible");
+          revealObserver.unobserve(node);
+          var delay = parseFloat(node.style.getPropertyValue("--reveal-delay")) || 0;
+          window.setTimeout(function () {
+            node.classList.add("settled");
+          }, reducedMotion ? 0 : 950 + delay * 1000);
         }
       });
     },
@@ -476,7 +522,11 @@
     { threshold: 0.35 }
   ).observe(statsBox);
 
-  /* ================= mesin animasi scroll ================= */
+  /* ================= mesin animasi scroll =================
+   * Loop rAF hanya berjalan saat ada yang bergerak: scroll/smoothing
+   * belum stabil, atau marquee terlihat. Berhenti saat halaman diam,
+   * tab tersembunyi, atau modal terbuka.
+   */
 
   var progressFill = document.getElementById("progressFill");
   var sceneLabel = document.getElementById("sceneLabel");
@@ -484,6 +534,8 @@
   var heroTitle = document.getElementById("heroTitle");
   var heroGrid = document.querySelector(".hero-grid");
   var heroStrips = document.querySelectorAll(".hero .filmstrip");
+  var heroSection = document.querySelector(".hero");
+  var marqueeSection = document.querySelector(".marquee");
   var festivalStripes = document.querySelector(".festival-stripes");
   var timeline = document.getElementById("timeline");
   var timelineFill = document.getElementById("timelineFill");
@@ -498,25 +550,51 @@
 
   var marqueeX = 0;
   var marqueeVelocity = 0;
+  var marqueeHalfWidth = 0;
+  var marqueeVisible = false;
   var lastScrollY = window.scrollY;
   var smoothScrollY = window.scrollY;
+  var rafId = null;
+  var lastPercentText = "";
+  var lastSceneText = "";
+  var lastNavKey = null;
 
   function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
   }
 
+  function requestScrollFrame() {
+    if (rafId !== null || document.hidden || !backdrop.hidden) return;
+    rafId = requestAnimationFrame(scrollFrame);
+  }
+
+  function stopScrollLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
   function scrollFrame() {
+    rafId = null;
+    if (document.hidden || !backdrop.hidden) return;
+
     var scrollY = window.scrollY;
     var delta = scrollY - lastScrollY;
     lastScrollY = scrollY;
     // Redaman agar gerakan terasa sinematik, bukan kaku mengikuti roda mouse.
     smoothScrollY += (scrollY - smoothScrollY) * 0.14;
-    if (Math.abs(scrollY - smoothScrollY) < 0.05) smoothScrollY = scrollY;
+    var smoothing = Math.abs(scrollY - smoothScrollY) >= 0.05;
+    if (!smoothing) smoothScrollY = scrollY;
 
     var docHeight = document.documentElement.scrollHeight - window.innerHeight;
     var progress = docHeight > 0 ? clamp(scrollY / docHeight, 0, 1) : 0;
-    progressFill.style.width = (progress * 100).toFixed(2) + "%";
-    scenePercent.textContent = Math.round(progress * 100) + "%";
+    progressFill.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+    var percentText = Math.round(progress * 100) + "%";
+    if (percentText !== lastPercentText) {
+      lastPercentText = percentText;
+      scenePercent.textContent = percentText;
+    }
 
     // Label scene + tautan nav aktif mengikuti posisi halaman.
     var probe = scrollY + window.innerHeight * 0.42;
@@ -524,34 +602,48 @@
     scenes.forEach(function (scene) {
       if (scene.offsetTop <= probe) currentScene = scene;
     });
-    if (currentScene) {
-      sceneLabel.textContent = currentScene.dataset.scene;
-      Object.keys(navLinks).forEach(function (key) {
-        navLinks[key].classList.toggle("active", currentScene.id === key);
-      });
+    if (currentScene && currentScene.dataset.scene !== lastSceneText) {
+      lastSceneText = currentScene.dataset.scene;
+      sceneLabel.textContent = lastSceneText;
+      var navKey = navLinks[currentScene.id] ? currentScene.id : null;
+      if (navKey !== lastNavKey) {
+        lastNavKey = navKey;
+        Object.keys(navLinks).forEach(function (key) {
+          var isActive = key === navKey;
+          navLinks[key].classList.toggle("active", isActive);
+          if (isActive) {
+            navLinks[key].setAttribute("aria-current", "true");
+          } else {
+            navLinks[key].removeAttribute("aria-current");
+          }
+        });
+      }
     }
 
     if (!reducedMotion) {
-      // Parallax hero berlapis.
-      var heroProgress = clamp(smoothScrollY / window.innerHeight, 0, 1);
-      heroTitle.style.transform =
-        "translateY(" + heroProgress * 90 + "px) scale(" + (1 - heroProgress * 0.07) + ")";
-      heroTitle.style.opacity = String(1 - heroProgress * 0.55);
-      heroGrid.style.transform = "translateY(" + smoothScrollY * 0.22 + "px)";
-      heroStrips.forEach(function (strip, i) {
-        strip.style.transform =
-          "translateY(" + smoothScrollY * (i === 0 ? -0.1 : 0.14) + "px)";
-      });
-
-      // Marquee: jalan sendiri, bereaksi arah + kecepatan scroll.
-      marqueeVelocity += (clamp(delta, -60, 60) * 0.55 - marqueeVelocity) * 0.08;
-      marqueeX -= 0.65 + marqueeVelocity;
-      var halfWidth = marqueeTrack.scrollWidth / 2;
-      if (halfWidth > 0) {
-        if (marqueeX <= -halfWidth) marqueeX += halfWidth;
-        if (marqueeX > 0) marqueeX -= halfWidth;
+      if (heroVisible || smoothing) {
+        // Parallax hero berlapis.
+        var heroProgress = clamp(smoothScrollY / window.innerHeight, 0, 1);
+        heroTitle.style.transform =
+          "translateY(" + heroProgress * 90 + "px) scale(" + (1 - heroProgress * 0.07) + ")";
+        heroTitle.style.opacity = String(1 - heroProgress * 0.55);
+        heroGrid.style.transform = "translateY(" + smoothScrollY * 0.22 + "px)";
+        heroStrips.forEach(function (strip, i) {
+          strip.style.transform =
+            "translateY(" + smoothScrollY * (i === 0 ? -0.1 : 0.14) + "px)";
+        });
       }
-      marqueeTrack.style.transform = "translateX(" + marqueeX.toFixed(1) + "px)";
+
+      if (marqueeVisible) {
+        // Marquee: jalan sendiri, bereaksi arah + kecepatan scroll.
+        marqueeVelocity += (clamp(delta, -60, 60) * 0.55 - marqueeVelocity) * 0.08;
+        marqueeX -= 0.65 + marqueeVelocity;
+        if (marqueeHalfWidth > 0) {
+          if (marqueeX <= -marqueeHalfWidth) marqueeX += marqueeHalfWidth;
+          if (marqueeX > 0) marqueeX -= marqueeHalfWidth;
+        }
+        marqueeTrack.style.transform = "translateX(" + marqueeX.toFixed(1) + "px)";
+      }
 
       // Panel kartu film parallax di dalam kartunya.
       filmCards.forEach(function (card) {
@@ -583,13 +675,60 @@
       0,
       1
     );
-    timelineFill.style.height = (tlProgress * 100).toFixed(2) + "%";
+    timelineFill.style.transform = "scaleY(" + tlProgress.toFixed(4) + ")";
     timelineItems.forEach(function (item) {
       var itemRect = item.getBoundingClientRect();
       item.classList.toggle("lit", itemRect.top < window.innerHeight * 0.72);
     });
 
-    requestAnimationFrame(scrollFrame);
+    // Lanjut hanya bila masih ada gerakan: smoothing belum stabil
+    // atau marquee sedang terlihat.
+    if (smoothing || (!reducedMotion && marqueeVisible)) {
+      requestScrollFrame();
+    }
   }
-  requestAnimationFrame(scrollFrame);
+
+  function measureMarquee() {
+    marqueeHalfWidth = marqueeTrack.scrollWidth / 2;
+  }
+  measureMarquee();
+  window.addEventListener("load", function () {
+    measureMarquee();
+    requestScrollFrame();
+  });
+  window.addEventListener("scroll", requestScrollFrame, { passive: true });
+  window.addEventListener("resize", function () {
+    measureMarquee();
+    requestScrollFrame();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      stopScrollLoop();
+    } else {
+      lastScrollY = window.scrollY;
+      requestScrollFrame();
+    }
+  });
+
+  // Jeda timecode/parallax hero dan marquee saat di luar viewport.
+  new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target === heroSection) heroVisible = entry.isIntersecting;
+        if (entry.target === marqueeSection) marqueeVisible = entry.isIntersecting;
+      });
+      requestScrollFrame();
+    },
+    { threshold: 0 }
+  ).observe(heroSection);
+  new IntersectionObserver(
+    function (entries) {
+      marqueeVisible = entries[0].isIntersecting;
+      requestScrollFrame();
+    },
+    { threshold: 0 }
+  ).observe(marqueeSection);
+
+  requestScrollFrame();
+  window.__portfolioReady = true;
 })();

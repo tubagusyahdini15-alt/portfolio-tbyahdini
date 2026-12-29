@@ -15,6 +15,8 @@ assets/
   css/styles.css            Seluruh gaya dan animasi
   js/data.js                Seluruh isi: profil, peran, keahlian, film, festival, proses
   js/main.js                Render isi, filter, modal, animasi scroll
+  img/favicon.svg           Ikon tab browser "TB" kuning di navy
+  img/og-image.svg          Gambar pratinjau saat tautan dibagikan (1200×630)
   img/                      Foto dokumentasi asli (menyusul)
 ```
 

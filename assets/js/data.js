@@ -25,7 +25,7 @@ window.PORTFOLIO_DATA = {
     stats: [
       { value: 6, suffix: "", label: "Proyek film" },
       { value: 5, suffix: "", label: "Edisi Festival Film Banten" },
-      { value: 4, suffix: "", label: "Bidang peran" },
+      { value: 4, suffix: "", label: "Bidang keahlian" },
       { value: 2021, suffix: "—2026", label: "Periode pengalaman", plain: true },
     ],
   },
@@ -104,9 +104,9 @@ window.PORTFOLIO_DATA = {
   filters: [
     { id: "semua", label: "Semua Film" },
     { id: "art", label: "Art Department" },
-    { id: "location", label: "Location" },
-    { id: "logistics", label: "Logistics" },
-    { id: "commissioned", label: "Commissioned" },
+    { id: "location", label: "Lokasi" },
+    { id: "logistics", label: "Logistik" },
+    { id: "commissioned", label: "Proyek Pesanan" },
   ],
 
   films: [
@@ -128,6 +128,7 @@ window.PORTFOLIO_DATA = {
         "Pencarian dan persiapan properti: perlengkapan militer dan pendukung peperangan, perabot, benda antik, dan material dekorasi",
         "Tiga properti khusus dipesan melalui pengrajin: satu replika pistol Nambu untuk karakter Daan Mogot dan dua replika senapan Arisaka Type 38 — replika film, bukan senjata operasional",
         "Pengembangan konsep visual lokasi, penataan, dan dekorasi set",
+        "Koordinasi dengan anggota crew untuk kebutuhan artistik selama persiapan dan produksi",
         "Penyesuaian kebutuhan properti dengan perlengkapan yang tersedia karena keterbatasan anggaran, tanpa mengklaim akurasi historis penuh",
         "Pencarian dan survei lokasi alternatif, pengurusan surat perizinan, serta koordinasi penggunaan lokasi syuting",
       ],
@@ -174,7 +175,8 @@ window.PORTFOLIO_DATA = {
         "Negosiasi harga dengan penyedia catering",
         "Persiapan kebutuhan operasional seperti spidol, pulpen, dan kertas",
         "Pencarian lokasi makam dan jalan untuk adegan kejar-kejaran, bersama rekan",
-        "Koordinasi izin penutupan jalan sementara di tengah keramaian kawasan ziarah Banten Lama",
+        "Koordinasi izin penutupan jalan sementara, serta koordinasi dengan tim lain agar lokasi tetap kondusif",
+        "Menghadapi tantangan utama di lapangan: keramaian kawasan ziarah Banten Lama dan komunikasi dengan pengguna jalan saat penutupan sementara",
       ],
       watchUrl: "",
       watchLabel: "",
@@ -227,7 +229,7 @@ window.PORTFOLIO_DATA = {
     {
       id: "elena",
       scene: "Scene 06",
-      setting: "Rumah tinggal · masa pandemi",
+      setting: "Rumah tinggal",
       title: "Elena",
       year: 2021,
       role: "Art Department · Location Manager",
@@ -260,25 +262,25 @@ window.PORTFOLIO_DATA = {
       year: "2022",
       title: "Rumi · Istana Untuk Bunda · Jalan Menuju Kemuliaan",
       description:
-        "Tiga produksi dalam satu tahun dengan peran bergantian: logistik, lokasi, art director, dan assistant art director. Festival Film Banten edisi kedua.",
+        "Tiga produksi dalam satu tahun dengan peran bergantian: logistik, lokasi, art director, dan assistant art director. Keterlibatan kedua saya di Festival Film Banten.",
     },
     {
       year: "2023",
       title: "Leuit Sang Alang · Festival Film Banten",
       description:
-        "Art Department dan hand props untuk cerita berlatar Kasepuhan Banten Kidul. Festival Film Banten edisi ketiga.",
+        "Art Department dan hand props untuk cerita berlatar Kasepuhan Banten Kidul. Keterlibatan ketiga saya di Festival Film Banten.",
     },
     {
       year: "2025",
       title: "Festival Film Banten",
       description:
-        "Kembali terlibat dalam penyelenggaraan festival, terutama di bidang art & stage decoration.",
+        "Keterlibatan keempat saya di Festival Film Banten, terutama di bidang art & stage decoration.",
     },
     {
       year: "2026",
       title: "Daan Mogot · Festival Film Banten",
       description:
-        "Art Director dan Location Manager untuk film sejarah berlatar 1946. Festival Film Banten edisi kelima.",
+        "Art Director dan Location Manager untuk film sejarah berlatar 1946. Keterlibatan kelima saya di Festival Film Banten.",
     },
   ],
 
@@ -287,7 +289,7 @@ window.PORTFOLIO_DATA = {
     organizer: "Kremov Pictures",
     editions: [2021, 2022, 2023, 2025, 2026],
     intro:
-      "Terlibat dalam lima periode penyelenggaraan Festival Film Banten sebagai bagian dari tim pelaksana Kremov Pictures. Tugas berbeda pada setiap tahun, dengan pengalaman yang paling sering berada di bidang Art & Stage Decoration serta pengalaman tambahan di Hospitality.",
+      "Terlibat dalam lima edisi Festival Film Banten sebagai bagian dari tim pelaksana Kremov Pictures. Tugas berbeda pada setiap tahun, dengan pengalaman yang paling sering berada di bidang Art & Stage Decoration serta pengalaman tambahan di Hospitality.",
     areas: [
       {
         title: "Art & Stage Decoration",
