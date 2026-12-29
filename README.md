@@ -4,7 +4,8 @@ Website portofolio satu halaman untuk **TB Yahdini** — Art Department & Produc
 bersama **Kremov Pictures**, periode 2021—2026.
 
 Isinya: enam proyek film (dari *Elena* sampai *Daan Mogot*), lima edisi Festival Film Banten,
-peran yang pernah dijalani, bidang keahlian, perjalanan 2021—2026, dan proses kerja.
+peran yang pernah dijalani, bidang keahlian, perjalanan 2021—2026, proses kerja,
+dan kontak (email, Instagram, WhatsApp, LinkedIn) di bagian Penutup dan footer.
 Desain sinematik navy–kuning dengan animasi scroll, filter filmografi, dan modal detail film.
 
 ## Struktur file
@@ -31,6 +32,9 @@ Semua teks dan data ada di `assets/js/data.js` — tidak perlu menyentuh HTML/CS
   kosong, kartu film memakai panel grafis film-strip/viewfinder.
 - **Kredit:** `productionHouse` adalah rumah produksi; `commissionedBy` adalah
   lembaga pemesan. Keduanya ditampilkan terpisah.
+- **Kontak:** tercatat di `profile.contacts` pada `data.js`; tampilannya statis
+  di `index.html` (kartu Penutup, tautan footer, dan JSON-LD) agar tetap muncul
+  tanpa JavaScript. Bila kontak berganti, ubah ketiganya.
 
 ## Menjalankan secara lokal
 

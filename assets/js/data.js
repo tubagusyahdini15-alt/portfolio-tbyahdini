@@ -5,6 +5,9 @@
  * - Tambah/ubah film     -> array `films`
  * - Tambah/ubah peran    -> array `roles`
  * - Tambah/ubah keahlian -> array `expertise`
+ * - Kontak               -> array `profile.contacts` di bawah; tampilan
+ *   statisnya ada di index.html (Penutup + footer) dan JSON-LD,
+ *   jadi ubah ketiganya bila kontak berganti.
  * - Foto BTS asli nanti  -> isi field `image` pada film terkait
  *   (contoh: "assets/img/daan-mogot-01.jpg"). Selama kosong,
  *   kartu memakai panel grafis film-strip/viewfinder.
@@ -16,6 +19,12 @@ window.PORTFOLIO_DATA = {
     community: "Kremov Pictures",
     period: "2021—2026",
     tagline: "Di balik layar, dari persiapan sampai produksi berjalan.",
+    contacts: [
+      { channel: "Email", label: "tbyahdini6@gmail.com", href: "mailto:tbyahdini6@gmail.com" },
+      { channel: "Instagram", label: "@bagustb__", href: "https://www.instagram.com/bagustb__/" },
+      { channel: "WhatsApp", label: "0895-3582-73485", href: "https://wa.me/62895358273485" },
+      { channel: "LinkedIn", label: "tb-yahdini", href: "https://www.linkedin.com/in/tb-yahdini" },
+    ],
     heroSummary:
       "Lima edisi Festival Film Banten dan enam film bersama Kremov Pictures — dari dekorasi panggung, artistik, properti, lokasi, sampai logistik.",
     about: [
