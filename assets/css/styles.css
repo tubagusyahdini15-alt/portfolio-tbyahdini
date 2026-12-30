@@ -659,7 +659,7 @@ html.js-fallback .section-label::after {
 .section-label span {
   color: var(--yellow);
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.34em;
 }
 
 .section-label::after {
@@ -1631,7 +1631,7 @@ html.js-fallback .section-label::after {
   font-family: var(--font-display);
   font-size: 46px;
   line-height: 1;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.24em;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--yellow);
 }
