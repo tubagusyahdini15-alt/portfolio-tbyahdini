@@ -782,6 +782,7 @@ html.js-fallback .section-label::after {
   font-size: 10.5px;
   letter-spacing: 0.14em;
   line-height: 1.5;
+  min-height: 3em;
   text-transform: uppercase;
   color: var(--muted-dim);
 }
@@ -915,8 +916,9 @@ html.js-fallback .section-label::after {
 .about-panel-role {
   margin: 8px 0 18px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.22em;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
   text-transform: uppercase;
   color: var(--yellow);
 }
@@ -948,6 +950,8 @@ html.js-fallback .section-label::after {
 .about-panel-list strong {
   text-align: right;
   font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
 }
 
 /* ---------- peran ---------- */
