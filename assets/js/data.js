@@ -241,7 +241,8 @@ window.PORTFOLIO_DATA = {
         "Pengelolaan konsumsi crew selama produksi pada bulan Ramadan, termasuk persiapan sahur dan berbuka puasa",
         "Penyediaan perlengkapan pendukung dan kebutuhan operasional lain",
       ],
-      watchUrl: "",
+      teaserUrl: "https://youtu.be/M3ouqg_hrPQ",
+      watchUrl: "https://youtu.be/66oqDSnu85U",
       watchLabel: "",
     },
     {
