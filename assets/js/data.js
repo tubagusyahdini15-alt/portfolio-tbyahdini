@@ -164,7 +164,15 @@ window.PORTFOLIO_DATA = {
       categories: ["art"],
       productionHouse: "Kremov Pictures",
       commissionedBy: null,
-      image: "",
+      image: "assets/img/leuit-sang-alang/leuit-sang-alang-01.jpg",
+      gallery: [
+        { src: "assets/img/leuit-sang-alang/leuit-sang-alang-01.jpg", caption: "Prosesi penari dan warga adat di depan leuit dan rumah adat Kasepuhan" },
+        { src: "assets/img/leuit-sang-alang/leuit-sang-alang-02.jpg", caption: "Di balik layar: set interior rumah bilik dengan penataan lighting malam" },
+        { src: "assets/img/leuit-sang-alang/leuit-sang-alang-03.jpg", caption: "Pengambilan gambar pemain gamelan dengan pencahayaan ungu" },
+        { src: "assets/img/leuit-sang-alang/leuit-sang-alang-04.jpg", caption: "Di balik layar: kru berlindung di bawah payung saat adegan hujan malam" },
+        { src: "assets/img/leuit-sang-alang/leuit-sang-alang-05.jpg", caption: "Di balik layar: persiapan pengambilan gambar di lapangan dekat bangunan adat" },
+        { src: "assets/img/leuit-sang-alang/leuit-sang-alang-06.jpg", caption: "Foto bersama kru dan pemain setelah produksi" },
+      ],
       synopsis:
         "Film pendek berlatar wilayah Kasepuhan Banten Kidul, termasuk Kasepuhan Ciptamulya. Ceritanya mengangkat budaya dan tradisi masyarakat Sunda di Banten Selatan melalui kisah Nadin yang melanggar aturan adat pada sebuah leuit — lumbung padi tradisional yang disakralkan — kemudian bertemu Alang.",
       contributions: [
@@ -172,6 +180,7 @@ window.PORTFOLIO_DATA = {
         "Dekorasi lokasi dan kebutuhan artistik",
         "Mendampingi Assistant Director menjaga continuity hand props agar penggunaan dan penempatan properti konsisten dengan adegan dan naskah",
       ],
+      trailerUrl: "https://youtu.be/Y0XM5zvdgOQ",
       watchUrl: "",
       watchLabel: "",
     },
