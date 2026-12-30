@@ -276,7 +276,11 @@ window.PORTFOLIO_DATA = {
       categories: ["art", "location"],
       productionHouse: "Kremov Pictures",
       commissionedBy: null,
-      image: "",
+      image: "assets/img/elena/elena-01.jpg",
+      gallery: [
+        { src: "assets/img/elena/elena-01.jpg", caption: "Di balik layar: pengambilan gambar adegan pesta malam dengan lampu warna-warni" },
+        { src: "assets/img/elena/elena-02.jpg", caption: "Di balik layar: kru memasang struktur scaffolding di teras rumah lokasi syuting" },
+      ],
       synopsis:
         "Film pendek drama psikologis mengenai seorang remaja berusia 17 tahun yang menghadapi tekanan keluarga, kehilangan sosok ayah, dan pergulatan emosional dalam menemukan jati dirinya.",
       contributions: [
@@ -285,6 +289,10 @@ window.PORTFOLIO_DATA = {
         "Pencarian rumah tinggal berkarakter hunian menengah atas sesuai arahan naskah dan sutradara",
         "Pencarian lokasi alternatif pada masa pandemi COVID-19 hingga mendapatkan rumah contoh di kawasan perumahan, setelah lokasi awal memiliki persyaratan tes harian yang sulit dipenuhi",
         "Perizinan lokasi dan menjaga kondisi lokasi selama syuting",
+      ],
+      teaserUrl: "https://youtu.be/rx6TovhZnY4",
+      btsUrls: [
+        { label: "Video BTS", url: "https://youtu.be/xQKg4wMYTY4" },
       ],
       watchUrl: "",
       watchLabel: "",

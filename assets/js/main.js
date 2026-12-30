@@ -398,6 +398,13 @@
       trailer.rel = "noopener noreferrer";
       actions.appendChild(trailer);
     }
+    if (film.teaserUrl) {
+      var teaser = el("a", "btn btn-ghost", "Tonton Teaser");
+      teaser.href = film.teaserUrl;
+      teaser.target = "_blank";
+      teaser.rel = "noopener noreferrer";
+      actions.appendChild(teaser);
+    }
     if (Array.isArray(film.btsUrls)) {
       film.btsUrls.forEach(function (bts) {
         if (!bts || !bts.url) return;
