@@ -720,16 +720,6 @@ html.js-fallback .section-label::after {
   font-weight: 600;
 }
 
-.subsection-title {
-  margin: clamp(52px, 8vh, 80px) auto 26px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--yellow);
-}
-
 /* ---------- tentang ---------- */
 
 /* Panel foto besar di kanan, tepi atasnya sejajar headline di kiri. */
@@ -1043,118 +1033,42 @@ html.js-fallback .section-label::after {
   font-size: 16px;
 }
 
-/* ---------- accordion keahlian ---------- */
+/* ---------- rincian keahlian di kartu peran ---------- */
 
-.accordion {
-  border-top: 1px solid var(--line);
-}
-
-.accordion-item {
-  border-bottom: 1px solid var(--line);
-}
-
-.accordion-button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 26px 6px;
-  background: transparent;
-  border: 0;
-  color: var(--offwhite);
-  font-family: var(--font-body);
-  font-size: clamp(19px, 2.4vw, 26px);
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-}
-
-.accordion-index {
+.role-detail-title {
+  margin: 22px 0 10px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--yellow);
-  letter-spacing: 0.14em;
 }
 
-.accordion-title {
-  flex: 1;
-}
-
-.accordion-icon {
-  position: relative;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  transition: transform 0.45s var(--ease-out), background 0.3s;
-}
-
-.accordion-icon::before,
-.accordion-icon::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background: var(--yellow);
-  transform: translate(-50%, -50%);
-}
-
-.accordion-icon::before {
-  width: 14px;
-  height: 2px;
-}
-
-.accordion-icon::after {
-  width: 2px;
-  height: 14px;
-  transition: opacity 0.3s;
-}
-
-.accordion-item.open .accordion-icon {
-  transform: rotate(180deg);
-  background: rgba(255, 194, 28, 0.12);
-}
-
-.accordion-item.open .accordion-icon::after {
-  opacity: 0;
-}
-
-.accordion-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s var(--ease-out);
-}
-
-.accordion-item.open .accordion-panel {
-  grid-template-rows: 1fr;
-}
-
-.accordion-panel[hidden] {
-  display: none;
-}
-
-.accordion-panel-inner {
-  overflow: hidden;
-}
-
-.accordion-panel ul {
+.role-detail-list {
   list-style: none;
-  margin: 0;
-  padding: 2px 6px 30px 58px;
+  margin: 20px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 36px;
+  gap: 9px;
 }
 
-.accordion-panel li {
+.role-detail-title + .role-detail-list {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.role-detail-list li {
   position: relative;
   padding-left: 24px;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
-.accordion-panel li::before {
+.role-detail-list li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -2332,11 +2246,6 @@ html.js-fallback .section-label::after {
 
   .about-facts {
     margin-top: 0;
-  }
-
-  .accordion-panel ul {
-    grid-template-columns: 1fr;
-    padding-left: 6px;
   }
 
   .festival-top {

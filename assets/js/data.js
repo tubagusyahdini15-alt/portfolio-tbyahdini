@@ -4,7 +4,6 @@
  * Cara memperbarui isi:
  * - Tambah/ubah film     -> array `films`
  * - Tambah/ubah peran    -> array `roles`
- * - Tambah/ubah keahlian -> array `expertise`
  * - Kontak               -> array `profile.contacts` di bawah; tampilan
  *   statisnya ada di index.html (Penutup + footer) dan JSON-LD,
  *   jadi ubah ketiganya bila kontak berganti.
@@ -56,56 +55,57 @@ window.PORTFOLIO_DATA = {
       roles: "Art Director · Assistant Art Director · Artistik · Hand Props",
       description:
         "Menyiapkan tampilan ruang dan properti agar sesuai kebutuhan adegan, dari riset dan persiapan sampai penataan di lokasi syuting.",
+      detailGroups: [
+        {
+          items: [
+            "Riset visual dan properti",
+            "Pencarian serta persiapan properti",
+            "Hand props dan pembuatan properti bersama tim",
+            "Set dressing dan dekorasi lokasi",
+          ],
+        },
+      ],
     },
     {
       title: "Production Support",
       roles: "Logistics · Location Management",
       description:
         "Mengurus pencarian dan perizinan lokasi, konsumsi, anggaran logistik, serta kebutuhan operasional selama produksi berlangsung.",
+      detailGroups: [
+        {
+          title: "Location Management",
+          items: [
+            "Pencarian dan survei lokasi, termasuk lokasi alternatif",
+            "Komunikasi dan perizinan lokasi",
+            "Koordinasi penggunaan lokasi selama syuting",
+            "Menjaga kondisi lokasi selama produksi",
+          ],
+        },
+        {
+          title: "Logistics",
+          items: [
+            "Pengelolaan konsumsi crew dan talent",
+            "Pengaturan kebutuhan operasional produksi",
+            "Pengelolaan anggaran logistik",
+            "Negosiasi dengan vendor dan penyedia catering",
+          ],
+        },
+      ],
     },
     {
       title: "Event & Stage",
       roles: "Art & Stage Decoration · Hospitality",
       description:
         "Menyiapkan backdrop, photo booth, dan area panggung festival, berkoordinasi dengan vendor teknis, serta mengurus tamu undangan.",
-    },
-  ],
-
-  expertise: [
-    {
-      title: "Art Department & Art Direction",
-      items: [
-        "Riset visual dan properti",
-        "Pencarian serta persiapan properti",
-        "Hand props dan pembuatan properti bersama tim",
-        "Set dressing dan dekorasi lokasi",
-      ],
-    },
-    {
-      title: "Location Management",
-      items: [
-        "Pencarian dan survei lokasi, termasuk lokasi alternatif",
-        "Komunikasi dan perizinan lokasi",
-        "Koordinasi penggunaan lokasi selama syuting",
-        "Menjaga kondisi lokasi selama produksi",
-      ],
-    },
-    {
-      title: "Logistics",
-      items: [
-        "Pengelolaan konsumsi crew dan talent",
-        "Pengaturan kebutuhan operasional produksi",
-        "Pengelolaan anggaran logistik",
-        "Negosiasi dengan vendor dan penyedia catering",
-      ],
-    },
-    {
-      title: "Event & Stage Support",
-      items: [
-        "Dekorasi panggung, backdrop, dan photo booth",
-        "Koordinasi vendor dekorasi, sound, LED, dan lighting",
-        "Hospitality tamu undangan dan pemenang nominasi",
-        "Kebutuhan operasional festival",
+      detailGroups: [
+        {
+          items: [
+            "Dekorasi panggung, backdrop, dan photo booth",
+            "Koordinasi vendor dekorasi, sound, LED, dan lighting",
+            "Hospitality tamu undangan dan pemenang nominasi",
+            "Kebutuhan operasional festival",
+          ],
+        },
       ],
     },
   ],

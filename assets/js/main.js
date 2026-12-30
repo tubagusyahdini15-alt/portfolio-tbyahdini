@@ -64,71 +64,17 @@
     card.appendChild(el("h3", null, role.title));
     card.appendChild(el("p", "role-roles", role.roles));
     card.appendChild(el("p", "role-description", role.description));
-    roleGrid.appendChild(card);
-  });
-
-  /* ================= render: accordion keahlian ================= */
-
-  var accordion = document.getElementById("expertiseAccordion");
-  data.expertise.forEach(function (area, i) {
-    var item = el("div", "accordion-item reveal");
-    stagger(item, i, 0.08);
-
-    var button = el("button", "accordion-button");
-    button.type = "button";
-    button.id = "expertise-button-" + i;
-    button.setAttribute("aria-expanded", i === 0 ? "true" : "false");
-    button.setAttribute("aria-controls", "expertise-panel-" + i);
-    button.appendChild(el("span", "accordion-index", "0" + (i + 1)));
-    button.appendChild(el("span", "accordion-title", area.title));
-    button.appendChild(el("span", "accordion-icon"));
-    if (i === 0) item.classList.add("open");
-
-    var panel = el("div", "accordion-panel");
-    panel.id = "expertise-panel-" + i;
-    panel.setAttribute("role", "region");
-    panel.setAttribute("aria-labelledby", "expertise-button-" + i);
-    if (i !== 0) {
-      panel.hidden = true;
-      panel.inert = true;
-    }
-    var inner = el("div", "accordion-panel-inner");
-    var list = el("ul");
-    area.items.forEach(function (text) {
-      list.appendChild(el("li", null, text));
-    });
-    inner.appendChild(list);
-    panel.appendChild(inner);
-
-    function closeItem(openItem) {
-      openItem.classList.remove("open");
-      openItem.querySelector(".accordion-button").setAttribute("aria-expanded", "false");
-      var openPanel = openItem.querySelector(".accordion-panel");
-      // Sembunyikan dari teknologi bantu setelah animasi tutup selesai.
-      window.setTimeout(function () {
-        if (!openItem.classList.contains("open")) {
-          openPanel.hidden = true;
-          openPanel.inert = true;
-        }
-      }, reducedMotion ? 0 : 580);
-    }
-
-    button.addEventListener("click", function () {
-      var willOpen = !item.classList.contains("open");
-      accordion.querySelectorAll(".accordion-item.open").forEach(closeItem);
-      if (willOpen) {
-        panel.hidden = false;
-        panel.inert = false;
-        // Paksa reflow agar transisi grid-rows berjalan dari keadaan tertutup.
-        void panel.offsetHeight;
-        item.classList.add("open");
-        button.setAttribute("aria-expanded", "true");
+    (role.detailGroups || []).forEach(function (group) {
+      if (group.title) {
+        card.appendChild(el("h4", "role-detail-title", group.title));
       }
+      var list = el("ul", "role-detail-list");
+      group.items.forEach(function (text) {
+        list.appendChild(el("li", null, text));
+      });
+      card.appendChild(list);
     });
-
-    item.appendChild(button);
-    item.appendChild(panel);
-    accordion.appendChild(item);
+    roleGrid.appendChild(card);
   });
 
   /* ================= render: filmografi ================= */
