@@ -12,10 +12,10 @@
   --yellow: #ffc21c;
   --yellow-soft: #ffd35c;
   --offwhite: #f4f1e8;
-  --muted: #a7b6d4;
-  --muted-dim: #7e90b5;
-  --line: rgba(167, 182, 212, 0.22);
-  --line-strong: rgba(167, 182, 212, 0.42);
+  --muted: #b4c3de;
+  --muted-dim: #93a8cc;
+  --line: rgba(180, 195, 222, 0.22);
+  --line-strong: rgba(180, 195, 222, 0.42);
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-body: "Archivo", "Segoe UI", sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
@@ -193,7 +193,7 @@ a {
 
 .site-nav {
   display: flex;
-  gap: clamp(14px, 2.6vw, 34px);
+  gap: clamp(12px, 2vw, 26px);
 }
 
 .site-nav a {
@@ -659,6 +659,7 @@ html.js-fallback .section-label::after {
 .section-label span {
   color: var(--yellow);
   font-weight: 700;
+  letter-spacing: 0.18em;
 }
 
 .section-label::after {
@@ -681,7 +682,7 @@ html.js-fallback .section-label::after {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(46px, 7.2vw, 96px);
-  line-height: 0.98;
+  line-height: 1.05;
   text-transform: uppercase;
   color: var(--offwhite);
 }
@@ -1630,8 +1631,9 @@ html.js-fallback .section-label::after {
   font-family: var(--font-display);
   font-size: 46px;
   line-height: 1;
+  letter-spacing: 0.09em;
   color: transparent;
-  -webkit-text-stroke: 1.8px var(--yellow);
+  -webkit-text-stroke: 1.5px var(--yellow);
 }
 
 .process-card h3 {
@@ -2045,6 +2047,10 @@ html.js-fallback .section-label::after {
 /* ---------- responsif ---------- */
 
 @media (max-width: 1180px) {
+  .header-period {
+    display: none;
+  }
+
   .about-grid {
     grid-template-columns: minmax(0, 1fr) 360px;
   }
