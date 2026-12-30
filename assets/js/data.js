@@ -140,6 +140,7 @@ window.PORTFOLIO_DATA = {
       ],
       synopsis:
         "Film pendek berlatar sejarah tahun 1946 yang membutuhkan pendekatan artistik untuk membangun representasi visual periode tersebut, khususnya suasana peperangan di kawasan hutan karet.",
+      shortSynopsis: "Film sejarah berlatar 1946: suasana peperangan di hutan karet dibangun lewat riset historis dan properti periode.",
       contributions: [
         "Riset historis untuk kebutuhan visual periode 1946",
         "Pencarian dan persiapan properti: perlengkapan militer dan pendukung peperangan, perabot, benda antik, dan material dekorasi",
@@ -175,6 +176,7 @@ window.PORTFOLIO_DATA = {
       ],
       synopsis:
         "Film pendek berlatar wilayah Kasepuhan Banten Kidul, termasuk Kasepuhan Ciptamulya. Ceritanya mengangkat budaya dan tradisi masyarakat Sunda di Banten Selatan melalui kisah Nadin yang melanggar aturan adat pada sebuah leuit — lumbung padi tradisional yang disakralkan — kemudian bertemu Alang.",
+      shortSynopsis: "Nadin melanggar aturan adat pada leuit sakral di Kasepuhan Banten Kidul, lalu bertemu Alang.",
       contributions: [
         "Persiapan dan penanganan hand props untuk pemain maupun figuran: gelang, kalung, golok, peralatan pertanian, dan perlengkapan pendukung lainnya",
         "Dekorasi lokasi dan kebutuhan artistik",
@@ -204,6 +206,7 @@ window.PORTFOLIO_DATA = {
       ],
       synopsis:
         "Film pendek berlatar kehidupan pesantren. Rumi adalah santri cerdas dan kreatif yang kerap mendapat hukuman karena melanggar aturan. Kekagumannya terhadap kelompok penari sufi yang dilihat di Menara Banten setelah perjalanan ziarah mengubah arah hidupnya dan melahirkan gagasan yang membawanya menuju Festival Kaligrafi ASEAN di Istanbul.",
+      shortSynopsis: "Santri cerdas yang terinspirasi penari sufi di Menara Banten, hingga gagasannya menuju Festival Kaligrafi ASEAN di Istanbul.",
       contributions: [
         "Logistik konsumsi crew dan talent: makanan, camilan, kopi, minuman, dan es",
         "Pengelolaan anggaran logistik agar mencukupi sampai akhir syuting",
@@ -234,6 +237,7 @@ window.PORTFOLIO_DATA = {
       image: "assets/img/istana-untuk-bunda/istana-untuk-bunda-01.jpg",
       synopsis:
         "Film pendek berlatar masa kini dengan lingkungan visual yang beragam, mulai dari kamar, ruang tamu, sekolah, jalanan, hingga kawasan bersejarah Keraton Kaibon, Banten.",
+      shortSynopsis: "Lingkungan visual beragam dari kamar hingga Keraton Kaibon, dengan miniatur kardus Menara Banten dan Keraton Kaibon.",
       contributions: [
         "Pengembangan konsep properti dan pemilihan hand props",
         "Penataan dan dekorasi seluruh lokasi syuting",
@@ -258,6 +262,7 @@ window.PORTFOLIO_DATA = {
       image: "assets/img/jalan-menuju-kemuliaan/jalan-menuju-kemuliaan-01.jpg",
       synopsis:
         "Film pendek mengenai kehidupan santri di lingkungan pondok pesantren: perjalanan, kedisiplinan, persahabatan, ujian, serta hubungan emosional antara anak dan orang tua. Rentang waktu ceritanya bergerak dari era 1990-an hingga masa sekarang.",
+      shortSynopsis: "Kehidupan santri dari era 1990-an hingga kini: kedisiplinan, persahabatan, dan hubungan anak–orang tua.",
       contributions: [
         "Pengembangan konsep visual bersama Art Director",
         "Riset referensi dan properti",
@@ -285,6 +290,7 @@ window.PORTFOLIO_DATA = {
       ],
       synopsis:
         "Film pendek drama psikologis mengenai seorang remaja berusia 17 tahun yang menghadapi tekanan keluarga, kehilangan sosok ayah, dan pergulatan emosional dalam menemukan jati dirinya.",
+      shortSynopsis: "Drama psikologis remaja 17 tahun di tengah tekanan keluarga dan kehilangan sosok ayah.",
       contributions: [
         "Pembuatan properti bersama tim, penataan dekorasi, dan persiapan kebutuhan visual",
         "Pembuatan sangkar burung berukuran besar yang dapat dimasuki satu orang",

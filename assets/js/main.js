@@ -183,7 +183,7 @@
     var body = el("div", "film-card-body");
     body.appendChild(badgesFor(film));
     body.appendChild(el("p", "film-role", film.role));
-    body.appendChild(el("p", "film-synopsis", film.synopsis));
+    body.appendChild(el("p", "film-synopsis", film.shortSynopsis || film.synopsis));
     var footer = el("div", "film-card-footer");
     footer.appendChild(
       el("span", null, film.commissionedBy ? "Commissioned by " + film.commissionedBy : film.productionHouse)
