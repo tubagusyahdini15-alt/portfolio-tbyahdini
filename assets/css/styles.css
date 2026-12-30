@@ -233,12 +233,9 @@ a {
 
 .header-period {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.14em;
-  color: var(--yellow);
-  border: 1px solid rgba(255, 194, 28, 0.55);
-  border-radius: 999px;
-  padding: 7px 16px;
+  color: var(--muted, #93a3c4);
   white-space: nowrap;
 }
 
@@ -1503,13 +1500,16 @@ html.js-fallback .section-label::after {
 }
 
 .edition-chips li {
-  padding: 9px 20px;
-  border: 1px solid rgba(255, 194, 28, 0.6);
-  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 15px;
   letter-spacing: 0.12em;
   color: var(--yellow-soft);
+}
+
+.edition-chips li + li::before {
+  content: "·";
+  margin-right: 11px;
+  color: rgba(255, 194, 28, 0.55);
 }
 
 .festival-intro {
