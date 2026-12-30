@@ -129,7 +129,15 @@ window.PORTFOLIO_DATA = {
       categories: ["art", "location", "commissioned"],
       productionHouse: "Kremov Pictures",
       commissionedBy: "Balai Pelestarian Kebudayaan Banten",
-      image: "",
+      image: "assets/img/daan-mogot/daan-mogot-01.jpg",
+      gallery: [
+        { src: "assets/img/daan-mogot/daan-mogot-01.jpg", caption: "Adegan pertempuran di hutan karet, pasukan membawa bendera merah putih" },
+        { src: "assets/img/daan-mogot/daan-mogot-02.jpg", caption: "TB sebagai extras tentara Jepang (kiri) dalam adegan di dalam ruangan" },
+        { src: "assets/img/daan-mogot/daan-mogot-03.jpg", caption: "Extras tentara Jepang dengan replika senapan Arisaka di depan bendera Jepang" },
+        { src: "assets/img/daan-mogot/daan-mogot-04.jpg", caption: "Di balik layar: persiapan properti dan dokumen adegan di set dalam ruangan" },
+        { src: "assets/img/daan-mogot/daan-mogot-05.jpg", caption: "Di balik layar: pengambilan gambar adegan hutan karet dengan asap" },
+        { src: "assets/img/daan-mogot/daan-mogot-06.jpg", caption: "Adegan setelah pertempuran di hutan karet saat senja" },
+      ],
       synopsis:
         "Film pendek berlatar sejarah tahun 1946 yang membutuhkan pendekatan artistik untuk membangun representasi visual periode tersebut, khususnya suasana peperangan di kawasan hutan karet.",
       contributions: [
@@ -142,6 +150,7 @@ window.PORTFOLIO_DATA = {
         "Pencarian dan survei lokasi alternatif, pengurusan surat perizinan, serta koordinasi penggunaan lokasi syuting",
         "Juga tampil di depan kamera sebagai extras tentara Jepang",
       ],
+      trailerUrl: "https://youtu.be/zPPSEaPz3YY",
       watchUrl: "https://youtu.be/nsTN2K7KCRY",
       watchLabel: "Tonton Filmnya",
     },

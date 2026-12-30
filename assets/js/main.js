@@ -159,6 +159,7 @@
     var panel = el("div", "film-panel");
     var panelInner = el("div", "film-panel-inner");
     if (film.image) {
+      panel.classList.add("has-photo");
       var img = document.createElement("img");
       img.src = film.image;
       img.alt = "Dokumentasi produksi " + film.title;
@@ -362,8 +363,41 @@
       contributions.appendChild(el("li", null, text));
     });
 
+    var galleryWrap = document.getElementById("modalGalleryWrap");
+    var gallery = document.getElementById("modalGallery");
+    gallery.innerHTML = "";
+    if (film.gallery && film.gallery.length) {
+      galleryWrap.hidden = false;
+      film.gallery.forEach(function (photo) {
+        var figure = el("figure", "gallery-item");
+        var btn = el("button", "gallery-btn");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Lihat besar: " + photo.caption);
+        var gimg = document.createElement("img");
+        gimg.src = photo.src;
+        gimg.alt = photo.caption;
+        gimg.loading = "lazy";
+        btn.appendChild(gimg);
+        btn.addEventListener("click", function () {
+          openLightbox(photo, btn);
+        });
+        figure.appendChild(btn);
+        figure.appendChild(el("figcaption", null, photo.caption));
+        gallery.appendChild(figure);
+      });
+    } else {
+      galleryWrap.hidden = true;
+    }
+
     var actions = document.getElementById("modalActions");
     actions.innerHTML = "";
+    if (film.trailerUrl) {
+      var trailer = el("a", "btn btn-ghost", "Tonton Trailer");
+      trailer.href = film.trailerUrl;
+      trailer.target = "_blank";
+      trailer.rel = "noopener noreferrer";
+      actions.appendChild(trailer);
+    }
     if (film.watchUrl) {
       var watch = el("a", "btn btn-primary", film.watchLabel || "Tonton Filmnya");
       watch.href = film.watchUrl;
@@ -398,11 +432,42 @@
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  var lightboxCaption = document.getElementById("lightboxCaption");
+  var lightboxClose = document.getElementById("lightboxClose");
+  var lightboxTrigger = null;
+  function openLightbox(photo, trigger) {
+    lightboxTrigger = trigger || null;
+    lightboxImg.src = photo.src;
+    lightboxImg.alt = photo.caption;
+    lightboxCaption.textContent = photo.caption;
+    lightbox.hidden = false;
+    requestAnimationFrame(function () {
+      lightbox.classList.add("open");
+      lightboxClose.focus();
+    });
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.hidden = true;
+    lightboxImg.removeAttribute("src");
+    if (lightboxTrigger && lightboxTrigger.focus) lightboxTrigger.focus();
+  }
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) closeLightbox();
+  });
+
   modalClose.addEventListener("click", closeModal);
   backdrop.addEventListener("click", function (event) {
     if (event.target === backdrop) closeModal();
   });
   document.addEventListener("keydown", function (event) {
+    if (!lightbox.hidden) {
+      if (event.key === "Escape") closeLightbox();
+      return;
+    }
     if (backdrop.hidden) return;
     if (event.key === "Escape") {
       closeModal();

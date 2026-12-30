@@ -39,6 +39,14 @@
     "knowsAbout": ["Art Department", "Art Direction", "Hand Props", "Location Management", "Logistics", "Event & Stage Decoration", "Hospitality"]
   }
   </script>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto dokumentasi produksi">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup foto">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
   <noscript>
     <style>
       .reveal, .section-title .word > span { opacity: 1 !important; transform: none !important; }
@@ -49,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261230-7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261230-8">
 </head>
 <body>
   <a class="skip-link" href="#tentang">Lewati ke isi</a>
@@ -323,6 +331,10 @@
           <p id="modalSynopsis"></p>
           <h3>Kontribusi saya</h3>
           <ul class="modal-contributions" id="modalContributions"></ul>
+          <div id="modalGalleryWrap" hidden>
+            <h3>Dokumentasi produksi</h3>
+            <div class="modal-gallery" id="modalGallery"></div>
+          </div>
           <div class="modal-actions" id="modalActions"></div>
         </div>
       </div>
@@ -335,8 +347,8 @@
       <p class="section-note">Art Department &amp; Production Support bersama Kremov Pictures, 2021—2026. Enam film: Daan Mogot (Tragedi Senja di Lengkong) — Art Director · Location Manager; Leuit Sang Alang — Art Department · Hand Props; Rumi — Logistics · Location Manager; Istana Untuk Bunda — Art Director · Logistics; Jalan Menuju Kemuliaan — Assistant Art Director; Elena — Art Department · Location Manager. Festival Film Banten: lima edisi (2021, 2022, 2023, 2025, 2026), terutama Art &amp; Stage Decoration dan Hospitality. Aktifkan JavaScript untuk melihat detail kontribusi tiap film.</p>
     </section>
   </noscript>
-  <script src="assets/js/data.js?v=20261230-7"></script>
-  <script src="assets/js/main.js?v=20261230-7"></script>
+  <script src="assets/js/data.js?v=20261230-8"></script>
+  <script src="assets/js/main.js?v=20261230-8"></script>
   <script>
     // Jika main.js gagal termuat, jangan biarkan halaman kosong/invisible.
     window.setTimeout(function () {
