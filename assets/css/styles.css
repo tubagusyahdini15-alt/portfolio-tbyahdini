@@ -768,18 +768,48 @@ html.js-fallback .section-label::after {
 
 .viewfinder {
   position: relative;
-  height: 150px;
-  margin-bottom: 28px;
-  border: 1px dashed rgba(167, 182, 212, 0.35);
+  aspect-ratio: 4 / 5;
+  margin: 0 0 28px;
+  border: 1px solid rgba(255, 194, 28, 0.35);
   border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+.viewfinder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background:
-    linear-gradient(rgba(167, 182, 212, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(167, 182, 212, 0.08) 1px, transparent 1px);
-  background-size: 34px 34px;
+    linear-gradient(180deg, rgba(4, 11, 28, 0.18), transparent 22%, transparent 72%, rgba(4, 11, 28, 0.55)),
+    linear-gradient(90deg, rgba(4, 11, 28, 0.22), transparent 14%, transparent 86%, rgba(4, 11, 28, 0.22));
+}
+
+.vf-label {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--yellow);
 }
 
 .vf-corner {
   position: absolute;
+  z-index: 1;
   width: 26px;
   height: 26px;
   border: 3px solid var(--yellow);
