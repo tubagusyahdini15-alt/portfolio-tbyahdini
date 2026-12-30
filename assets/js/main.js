@@ -398,6 +398,16 @@
       trailer.rel = "noopener noreferrer";
       actions.appendChild(trailer);
     }
+    if (Array.isArray(film.btsUrls)) {
+      film.btsUrls.forEach(function (bts) {
+        if (!bts || !bts.url) return;
+        var btsLink = el("a", "btn btn-ghost", bts.label || "Video BTS");
+        btsLink.href = bts.url;
+        btsLink.target = "_blank";
+        btsLink.rel = "noopener noreferrer";
+        actions.appendChild(btsLink);
+      });
+    }
     if (film.watchUrl) {
       var watch = el("a", "btn btn-primary", film.watchLabel || "Tonton Filmnya");
       watch.href = film.watchUrl;

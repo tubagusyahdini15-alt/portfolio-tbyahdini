@@ -194,7 +194,14 @@ window.PORTFOLIO_DATA = {
       categories: ["logistics", "location"],
       productionHouse: "Kremov Pictures",
       commissionedBy: null,
-      image: "",
+      image: "assets/img/rumi/rumi-01.jpg",
+      gallery: [
+        { src: "assets/img/rumi/rumi-01.jpg", caption: "Di balik layar: set interior kaligrafi dengan rel dolly dan monitor produksi" },
+        { src: "assets/img/rumi/rumi-02.jpg", caption: "Di balik layar: pengambilan gambar adegan luar di halaman pesantren" },
+        { src: "assets/img/rumi/rumi-03.jpg", caption: "Di balik layar: persiapan pemain dan clapper sebelum pengambilan gambar" },
+        { src: "assets/img/rumi/rumi-04.jpg", caption: "Di balik layar: kru menyiapkan pengambilan gambar di area pasar" },
+        { src: "assets/img/rumi/rumi-05.jpg", caption: "Foto bersama kru dan pemain produksi Rumi" },
+      ],
       synopsis:
         "Film pendek berlatar kehidupan pesantren. Rumi adalah santri cerdas dan kreatif yang kerap mendapat hukuman karena melanggar aturan. Kekagumannya terhadap kelompok penari sufi yang dilihat di Menara Banten setelah perjalanan ziarah mengubah arah hidupnya dan melahirkan gagasan yang membawanya menuju Festival Kaligrafi ASEAN di Istanbul.",
       contributions: [
@@ -205,6 +212,11 @@ window.PORTFOLIO_DATA = {
         "Pencarian lokasi makam dan jalan untuk adegan kejar-kejaran, bersama rekan",
         "Koordinasi izin penutupan jalan sementara, serta koordinasi dengan tim lain agar lokasi tetap kondusif",
         "Menghadapi tantangan utama di lapangan: keramaian kawasan ziarah Banten Lama dan komunikasi dengan pengguna jalan saat penutupan sementara",
+      ],
+      trailerUrl: "https://youtu.be/SD1vm-rRxbQ",
+      btsUrls: [
+        { label: "Video BTS 1", url: "https://youtu.be/lX5bVAiuwSc" },
+        { label: "Video BTS 2", url: "https://youtu.be/KYnT0qloU3c" },
       ],
       watchUrl: "",
       watchLabel: "",
