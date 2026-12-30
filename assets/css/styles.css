@@ -970,6 +970,8 @@ html.js-fallback .section-label::after {
 
 .role-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: clamp(26px, 3vw, 40px);
@@ -1048,7 +1050,9 @@ html.js-fallback .section-label::after {
   padding: 18px 0 0;
   border-top: 1px solid var(--line);
   display: grid;
-  gap: 9px;
+  gap: 14px;
+  flex: 1 1 auto;
+  align-content: space-between;
 }
 
 .role-detail-title + .role-detail-list {
@@ -1540,6 +1544,8 @@ html.js-fallback .section-label::after {
 }
 
 .festival-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 22px;
   padding: clamp(28px, 3.4vw, 44px);
@@ -1565,10 +1571,16 @@ html.js-fallback .section-label::after {
   list-style: none;
   margin: 0;
   padding: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .festival-card li {
   position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
   padding: 11px 0 11px 30px;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -1579,7 +1591,8 @@ html.js-fallback .section-label::after {
   content: "✦";
   position: absolute;
   left: 2px;
-  top: 13px;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--yellow);
   font-size: 13px;
 }
@@ -1597,9 +1610,11 @@ html.js-fallback .section-label::after {
 
 .process-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: clamp(26px, 2.8vw, 38px);
+  padding: clamp(24px, 2.4vw, 32px);
   background: linear-gradient(170deg, var(--navy-800), var(--navy-900) 74%);
   overflow: hidden;
   transition: transform 0.45s var(--ease-out), border-color 0.45s;
@@ -1611,9 +1626,9 @@ html.js-fallback .section-label::after {
 }
 
 .process-step {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   font-family: var(--font-display);
-  font-size: 54px;
+  font-size: 46px;
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 1.8px var(--yellow);
@@ -1626,15 +1641,18 @@ html.js-fallback .section-label::after {
 }
 
 .process-card p {
-  margin: 0;
+  margin: auto 0 0;
+  padding-top: 14px;
   color: var(--muted);
   font-size: 15.5px;
+  line-height: 1.7;
 }
 
 /* ---------- penutup + footer ---------- */
 
 .closing {
   overflow: hidden;
+  padding-bottom: clamp(48px, 7vh, 72px);
   text-align: center;
   background:
     radial-gradient(900px 560px at 50% 118%, rgba(23, 53, 111, 0.9), transparent 62%),
@@ -1643,7 +1661,7 @@ html.js-fallback .section-label::after {
 
 .closing-inner {
   position: relative;
-  padding: clamp(30px, 6vh, 70px) 0;
+  padding: clamp(16px, 3vh, 36px) 0 0;
 }
 
 .closing-label {
@@ -1696,7 +1714,7 @@ html.js-fallback .section-label::after {
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   max-width: 1080px;
-  margin: 0 auto 44px;
+  margin: 0 auto 32px;
   text-align: left;
 }
 
@@ -1793,7 +1811,7 @@ html.js-fallback .section-label::after {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 30px clamp(20px, 5vw, 72px) 92px;
+  padding: 30px clamp(20px, 5vw, 72px) 64px;
   border-top: 1px solid var(--line);
   background: var(--navy-950);
 }
