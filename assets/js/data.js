@@ -255,7 +255,7 @@ window.PORTFOLIO_DATA = {
       categories: ["art", "commissioned"],
       productionHouse: "Kremov Pictures",
       commissionedBy: "Pesantren Manahijussadat",
-      image: "",
+      image: "assets/img/jalan-menuju-kemuliaan/jalan-menuju-kemuliaan-01.jpg",
       synopsis:
         "Film pendek mengenai kehidupan santri di lingkungan pondok pesantren: perjalanan, kedisiplinan, persahabatan, ujian, serta hubungan emosional antara anak dan orang tua. Rentang waktu ceritanya bergerak dari era 1990-an hingga masa sekarang.",
       contributions: [
@@ -264,7 +264,8 @@ window.PORTFOLIO_DATA = {
         "Pencarian serta pembuatan properti dan penanganan hand props",
         "Penataan dan dekorasi lokasi syuting, dikerjakan bersama Art Director dan dua anggota tim lainnya",
       ],
-      watchUrl: "",
+      trailerUrl: "https://youtu.be/UzGrYy6_0iM",
+      watchUrl: "https://youtu.be/eW3LufOOnp4",
       watchLabel: "",
     },
     {
