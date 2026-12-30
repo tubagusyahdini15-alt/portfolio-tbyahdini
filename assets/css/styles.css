@@ -732,14 +732,30 @@ html.js-fallback .section-label::after {
 
 /* ---------- tentang ---------- */
 
+/* Panel foto besar di kanan, tepi atasnya sejajar headline di kiri. */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: clamp(44px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-areas:
+    "head panel"
+    "main panel";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(44px, 5vw, 72px);
   align-items: stretch;
 }
 
+.about-head {
+  grid-area: head;
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+/* Judul menyesuaikan lebar kolom kiri agar tetap dua baris rapi. */
+.about-head .section-title {
+  font-size: clamp(46px, 5.4vw, 78px);
+}
+
 .about-main {
+  grid-area: main;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -809,10 +825,13 @@ html.js-fallback .section-label::after {
 }
 
 .about-panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
   position: relative;
   border: 1px solid var(--line-strong);
   border-radius: 20px;
-  padding: 26px;
+  padding: 28px;
   background:
     radial-gradient(420px 300px at 85% 0%, rgba(23, 53, 111, 0.8), transparent 65%),
     var(--navy-850);
@@ -908,7 +927,7 @@ html.js-fallback .section-label::after {
 .about-panel-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 40px;
   text-transform: uppercase;
   line-height: 1;
 }
@@ -916,8 +935,8 @@ html.js-fallback .section-label::after {
 .about-panel-role {
   margin: 8px 0 18px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
+  font-size: 11px;
+  letter-spacing: 0.18em;
   white-space: nowrap;
   text-transform: uppercase;
   color: var(--yellow);
@@ -925,7 +944,7 @@ html.js-fallback .section-label::after {
 
 .about-panel-list {
   list-style: none;
-  margin: 0;
+  margin: auto 0 0;
   padding: 0;
 }
 
@@ -2076,6 +2095,10 @@ html.js-fallback .section-label::after {
 /* ---------- responsif ---------- */
 
 @media (max-width: 1180px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
   .about-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 22px;
@@ -2164,6 +2187,29 @@ html.js-fallback .section-label::after {
   .about-facts li:nth-child(3) {
     padding-left: 0;
     border-left: 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "head"
+      "panel"
+      "main";
+    grid-template-rows: auto;
+    row-gap: 40px;
+  }
+
+  .about-head {
+    margin-bottom: 0;
+  }
+
+  .about-panel {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .about-facts {
+    margin-top: 0;
   }
 }
 
@@ -2263,7 +2309,7 @@ html.js-fallback .section-label::after {
 
   .about-panel {
     width: 100%;
-    max-width: 380px;
+    max-width: 420px;
   }
 
   .about-facts {
