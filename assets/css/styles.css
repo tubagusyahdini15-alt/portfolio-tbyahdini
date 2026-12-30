@@ -2462,7 +2462,7 @@ html.js-fallback .section-label::after {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(2, 6, 18, 0.55), transparent 34%),
+    linear-gradient(180deg, rgba(2, 6, 18, 0.82), rgba(2, 6, 18, 0.35) 22%, transparent 38%),
     linear-gradient(0deg, rgba(2, 6, 18, 0.78), transparent 52%);
 }
 .film-panel.has-photo .film-panel-meta,
@@ -2470,7 +2470,7 @@ html.js-fallback .section-label::after {
   z-index: 1;
   text-shadow: 0 2px 14px rgba(2, 6, 18, 0.85);
 }
-.film-panel.has-photo .film-panel-meta { color: rgba(244, 241, 232, 0.92); }
+.film-panel.has-photo .film-panel-meta { color: #f4f1e8; text-shadow: 0 1px 6px rgba(2,6,18,.95), 0 2px 16px rgba(2,6,18,.9); }
 
 .modal-gallery {
   display: grid;
