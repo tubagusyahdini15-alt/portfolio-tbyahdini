@@ -231,7 +231,7 @@ window.PORTFOLIO_DATA = {
       categories: ["art", "logistics", "commissioned"],
       productionHouse: "Kremov Pictures",
       commissionedBy: "Balai Pelestarian Kebudayaan Banten",
-      image: "",
+      image: "assets/img/istana-untuk-bunda/istana-untuk-bunda-01.jpg",
       synopsis:
         "Film pendek berlatar masa kini dengan lingkungan visual yang beragam, mulai dari kamar, ruang tamu, sekolah, jalanan, hingga kawasan bersejarah Keraton Kaibon, Banten.",
       contributions: [
